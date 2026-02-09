@@ -1,0 +1,47 @@
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+
+yesBtn.addEventListener('click', showSuccess);
+noBtn.addEventListener('click', showInvalid);
+
+function showInvalid() {
+    const error = document.getElementById('errorMessage');
+    error.classList.remove('hidden');
+
+    error.style.animation = 'none';
+    error.offsetHeight;
+    error.style.animation = 'shake 0.5s';
+
+    // Optional: make No button move randomly
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+}
+
+function showSuccess() {
+    document.getElementById('questionPage').classList.add('hidden');
+    document.getElementById('successPage').classList.remove('hidden');
+
+    var duration = 3 * 1000;
+    var end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 6,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0 }
+        });
+
+        confetti({
+            particleCount: 6,
+            angle: 120,
+            spread: 60,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    }());
+}
